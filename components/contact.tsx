@@ -1,19 +1,6 @@
 'use client'
 
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
-import { toast } from 'sonner'
-import { Mail, Phone, Linkedin, Send, Loader2 } from 'lucide-react'
-
-const schema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters').max(80),
-  email: z.string().email('Please enter a valid email address'),
-  message: z.string().min(10, 'Message must be at least 10 characters').max(2000),
-  _honeypot: z.string().max(0, 'Bot detected'), // honeypot — must stay empty
-})
-
-type FormValues = z.infer<typeof schema>
+import { Mail, Phone, Linkedin, MessageCircle } from 'lucide-react'
 
 const contactMethods = [
   {
@@ -37,40 +24,6 @@ const contactMethods = [
 ]
 
 export default function Contact() {
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isSubmitting },
-  } = useForm<FormValues>({
-    resolver: zodResolver(schema),
-    defaultValues: { _honeypot: '' },
-  })
-
-  const onSubmit = async (data: FormValues) => {
-    // Silently reject bots
-    if (data._honeypot) return
-
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: data.name, email: data.email, message: data.message }),
-      })
-      const json = await res.json()
-      if (!res.ok) throw new Error(json.error ?? 'Something went wrong')
-      toast.success('Message sent!', {
-        description: 'Thanks for reaching out. I\'ll get back to you soon.',
-        duration: 5000,
-      })
-      reset()
-    } catch (err) {
-      toast.error('Failed to send message', {
-        description: err instanceof Error ? err.message : 'Please try again or email directly.',
-      })
-    }
-  }
-
   return (
     <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 bg-secondary/30">
       <div className="max-w-4xl mx-auto">
@@ -78,7 +31,7 @@ export default function Contact() {
           <h2 className="text-4xl sm:text-5xl font-bold mb-6">Get In Touch</h2>
           <div className="w-12 h-1 bg-primary rounded-full mx-auto mb-8" />
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            I'm always open to hearing about new projects and opportunities. Feel free to reach out!
+            I&apos;m always open to hearing about new projects and opportunities. Feel free to reach out!
           </p>
         </div>
 
@@ -106,79 +59,21 @@ export default function Contact() {
           })}
         </div>
 
-        {/* Contact Form */}
-        <div className="p-8 rounded-xl bg-card border border-border">
-          <h3 className="text-xl font-bold mb-6">Send a Message</h3>
-          <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
-            {/* Honeypot — hidden from humans */}
-            <div className="hidden" aria-hidden="true">
-              <label htmlFor="website">Website (leave blank)</label>
-              <input id="website" tabIndex={-1} autoComplete="off" {...register('_honeypot')} />
+        {/* Chat CTA */}
+        <div className="text-center p-8 rounded-xl bg-card border border-border">
+          <div className="flex justify-center mb-4">
+            <div className="p-4 rounded-full bg-primary/10">
+              <MessageCircle className="w-8 h-8 text-primary" />
             </div>
-
-            <div className="grid sm:grid-cols-2 gap-5">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-foreground mb-1.5">
-                  Name <span className="text-destructive">*</span>
-                </label>
-                <input
-                  id="name"
-                  type="text"
-                  autoComplete="name"
-                  {...register('name')}
-                  className={`w-full px-4 py-3 rounded-lg bg-input border text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring transition ${
-                    errors.name ? 'border-destructive' : 'border-border'
-                  }`}
-                  placeholder="Aishwarya"
-                />
-                {errors.name && <p className="mt-1 text-xs text-destructive">{errors.name.message}</p>}
-              </div>
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-foreground mb-1.5">
-                  Email <span className="text-destructive">*</span>
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  autoComplete="email"
-                  {...register('email')}
-                  className={`w-full px-4 py-3 rounded-lg bg-input border text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring transition ${
-                    errors.email ? 'border-destructive' : 'border-border'
-                  }`}
-                  placeholder="you@example.com"
-                />
-                {errors.email && <p className="mt-1 text-xs text-destructive">{errors.email.message}</p>}
-              </div>
-            </div>
-
-            <div>
-              <label htmlFor="message" className="block text-sm font-medium text-foreground mb-1.5">
-                Message <span className="text-destructive">*</span>
-              </label>
-              <textarea
-                id="message"
-                rows={5}
-                {...register('message')}
-                className={`w-full px-4 py-3 rounded-lg bg-input border text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring transition resize-none ${
-                  errors.message ? 'border-destructive' : 'border-border'
-                }`}
-                placeholder="Hi Aishwarya, I'd love to chat about..."
-              />
-              {errors.message && <p className="mt-1 text-xs text-destructive">{errors.message.message}</p>}
-            </div>
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {isSubmitting ? (
-                <><Loader2 size={18} className="animate-spin" /> Sending…</>
-              ) : (
-                <><Send size={18} /> Send Message</>
-              )}
-            </button>
-          </form>
+          </div>
+          <h3 className="text-xl font-bold mb-2">Want to send a message?</h3>
+          <p className="text-muted-foreground text-sm mb-4">
+            Use the chat bubble in the bottom-right corner — I&apos;ll get notified instantly.
+          </p>
+          <div className="inline-flex items-center gap-2 text-sm text-primary font-medium">
+            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+            Chat widget is live
+          </div>
         </div>
 
         {/* Footer */}
