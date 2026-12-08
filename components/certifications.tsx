@@ -41,33 +41,35 @@ export default function Certifications() {
   ]
 
   return (
-    <section id="certifications" className="py-24 px-4 sm:px-6 lg:px-8 bg-secondary/30">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-6">Certifications</h2>
-          <div className="w-12 h-1 bg-primary rounded-full" />
+    <section id="certifications" className="py-20 sm:py-24 bg-secondary/30">
+      <div className="section-container">
+
+        <div className="section-heading">
+          <h2>Certifications</h2>
+          <div className="section-accent" />
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 gap-5">
           {certifications.map((cert, index) => (
             <div
               key={index}
-              className="p-6 rounded-lg bg-card border border-border hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/20 group"
+              className="flex flex-col gap-3 p-5 rounded-xl bg-card border border-border hover:border-primary/50 transition-all hover:shadow-md hover:shadow-primary/10 group"
             >
-              <div className="mb-4">
-                <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition mb-1">
+              <div>
+                <h3 className="font-semibold text-foreground group-hover:text-primary transition text-sm leading-snug mb-0.5">
                   {cert.title}
                 </h3>
-                <p className="text-sm text-primary font-medium">{cert.issuer}</p>
-                <p className="text-xs text-muted-foreground mt-1">{cert.issuedDate}</p>
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <span className="text-primary font-medium">{cert.issuer}</span>
+                  <span>·</span>
+                  <span>{cert.issuedDate}</span>
+                </div>
               </div>
-
-              {/* Skills */}
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5">
                 {cert.skills.map((skill, idx) => (
                   <span
                     key={idx}
-                    className="px-2 py-1 text-xs rounded bg-primary/10 text-primary border border-primary/20"
+                    className="px-2 py-0.5 text-xs rounded-full bg-primary/8 text-primary border border-primary/15"
                   >
                     {skill}
                   </span>
@@ -76,6 +78,7 @@ export default function Certifications() {
             </div>
           ))}
         </div>
+
       </div>
     </section>
   )

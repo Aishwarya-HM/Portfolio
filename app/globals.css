@@ -124,6 +124,27 @@
   }
 }
 
+/* ── Consistent section layout ── */
+.section-container {
+  @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.section-heading {
+  @apply mb-12;
+}
+
+.section-heading h2 {
+  @apply text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 text-foreground;
+}
+
+.section-heading p {
+  @apply text-base text-muted-foreground max-w-2xl;
+}
+
+.section-accent {
+  @apply w-12 h-1 bg-primary rounded-full mt-2;
+}
+
 /* Glass card utility */
 .glass-card {
   background: oklch(from var(--card) l c h / 0.7);

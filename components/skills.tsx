@@ -7,7 +7,7 @@ export default function Skills() {
       skills: ['Python', 'C', 'Java', 'HTML', 'CSS', 'JavaScript'],
     },
     {
-      title: 'AI/ML Specializations',
+      title: 'AI / ML Specialisations',
       skills: ['Machine Learning', 'Deep Learning', 'NLP', 'Computer Vision', 'Neural Networks', 'Data Engineering'],
     },
     {
@@ -29,38 +29,37 @@ export default function Skills() {
   ]
 
   return (
-    <section id="skills" className="py-24 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-            Skills & Expertise
-          </h2>
-          <div className="w-12 h-1 bg-primary rounded-full" />
+    <section id="skills" className="py-20 sm:py-24 bg-secondary/30">
+      <div className="section-container">
+
+        <div className="section-heading">
+          <h2>Skills &amp; Expertise</h2>
+          <div className="section-accent" />
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {skillCategories.map((category, index) => (
             <div
               key={index}
-              className="p-6 rounded-lg bg-card border border-border hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/20 group cursor-pointer hover:bg-accent/5"
+              className="p-5 rounded-xl bg-card border border-border hover:border-primary/50 transition-all hover:shadow-md hover:shadow-primary/10 group"
             >
-              <h3 className="text-lg font-bold text-foreground mb-4 group-hover:text-primary transition">
+              <h3 className="font-bold text-foreground mb-3 group-hover:text-primary transition text-sm uppercase tracking-wide">
                 {category.title}
               </h3>
-              <div className="space-y-2">
+              <div className="flex flex-wrap gap-2">
                 {category.skills.map((skill, idx) => (
-                  <div
+                  <span
                     key={idx}
-                    className="flex items-center gap-2 text-muted-foreground group-hover:text-foreground transition text-sm"
+                    className="px-2.5 py-1 text-xs rounded-full bg-primary/8 text-foreground border border-border group-hover:border-primary/20 group-hover:bg-primary/10 transition"
                   >
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary/60 group-hover:bg-primary transition" />
                     {skill}
-                  </div>
+                  </span>
                 ))}
               </div>
             </div>
           ))}
         </div>
+
       </div>
     </section>
   )

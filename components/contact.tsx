@@ -25,12 +25,12 @@ const contactMethods = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 bg-secondary/30">
-      <div className="max-w-4xl mx-auto">
-        <div className="mb-16 text-center">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-6">Get In Touch</h2>
-          <div className="w-12 h-1 bg-primary rounded-full mx-auto mb-8" />
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+    <section id="contact" className="py-20 sm:py-24 bg-background">
+      <div className="section-container">
+        <div className="section-heading text-center">
+          <h2 className="!max-w-full">Get In Touch</h2>
+          <div className="section-accent mx-auto" />
+          <p className="mt-4 mx-auto">
             I&apos;m always open to hearing about new projects and opportunities. Feel free to reach out!
           </p>
         </div>
